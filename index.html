@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Islam - Waktu Sholat & Al-Qur'an Lengkap 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loading-screen">
+        <div class="loading-container">
+            <div class="loading-logo">
+                <i class="fas fa-mosque"></i>
+                <span class="loading-text">Pusat Islam</span>
+                <span class="loading-year">2026</span>
+            </div>
+            <div class="loading-animations">
+                <div class="loading-quran">
+                    <i class="fas fa-book-quran"></i>
+                    <div class="quran-pages">
+                        <div class="page page-1"></div>
+                        <div class="page page-2"></div>
+                        <div class="page page-3"></div>
+                    </div>
+                </div>
+                <div class="loading-prayer">
+                    <div class="prayer-mat">
+                        <div class="prayer-line line-1"></div>
+                        <div class="prayer-line line-2"></div>
+                        <div class="prayer-line line-3"></div>
+                        <div class="prayer-line line-4"></div>
+                        <div class="prayer-line line-5"></div>
+                    </div>
+                </div>
+                <div class="loading-compass">
+                    <div class="compass-outer">
+                        <div class="compass-inner">
+                            <div class="compass-needle"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="loading-moon">
+                    <div class="moon-crescent"></div>
+                    <div class="stars">
+                        <div class="star star-1"></div>
+                        <div class="star star-2"></div>
+                        <div class="star star-3"></div>
+                        <div class="star star-4"></div>
+                        <div class="star star-5"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="loading-progress">
+                <div class="progress-text">Memuat sumber daya Islam...</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-percentage" id="progress-percentage">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content (Hidden initially) -->
+    <div class="main-content" id="main-content">
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-mosque"></i>
+                        <span>Pusat Islam</span>
+                        <span class="year-badge">2026</span>
+                    </div>
+                    <div class="header-controls">
+                        <div class="notification-bell" id="notification-bell" title="Notifikasi">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notification-badge" style="display: none;">!</span>
+                        </div>
+                        <div class="font-size-controls">
+                            <button class="font-size-btn" id="font-decrease" aria-label="Kurangi ukuran font">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="font-size-btn" id="font-increase" aria-label="Perbesar ukuran font">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                        <div class="theme-switcher">
+                            <button class="theme-option active" data-theme="default">Standar</button>
+                            <button class="theme-option" data-theme="traditional">Tradisional</button>
+                            <button class="theme-option" data-theme="dark">Gelap</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="prayer-times">
+                <i class="fas fa-clock"></i>Waktu Sholat
+            </button>
+            <button class="nav-tab" data-tab="quran">
+                <i class="fas fa-book-quran"></i>Al-Qur'an Lengkap
+            </button>
+            <button class="nav-tab" data-tab="features">
+                <i class="fas fa-star"></i>Fitur Lainnya
+            </button>
+        </nav>
+
+        <main class="container">
+            <!-- Waktu Sholat Tab -->
+            <div id="prayer-times" class="tab-content active">
+                <div class="prayer-times-container">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Lokasi</h2>
+                            <div class="date-display">2026</div>
+                        </div>
+                        <div class="location-status inactive" id="location-status">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Lokasi belum diaktifkan</span>
+                        </div>
+                        <div class="location-input-group">
+                            <input type="text" class="location-input" id="location-input" placeholder="Masukkan kota Anda">
+                            <button class="location-btn" id="location-btn">Deteksi</button>
+                        </div>
+                        <div class="current-location">
+                            <div class="location-info">
+                                <i class="fas fa-map-pin"></i>
+                                <span>Lokasi Saat Ini: <strong id="location-display">Belum diketahui</strong></span>
+                            </div>
+                            <div class="location-info">
+                                <i class="fas fa-compass"></i>
+                                <span>Koordinat: <strong id="coordinates-display">Belum diketahui</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Pengaturan</h2>
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="settings-group">
+                            <label class="settings-label">Metode Perhitungan</label>
+                            <select class="settings-select" id="calc-method">
+                                <option value="kemenag">Kementerian Agama RI</option>
+                                <option value="muhammadiyah">Muhammadiyah</option>
+                                <option value="diyanet">Diyanet Turki</option>
+                                <option value="muslim_world_league">Muslim World League</option>
+                                <option value="egyptian">Mesir</option>
+                                <option value="umm_al_qura">Umm al-Qura, Mekah</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label class="settings-label">Mazhab</label>
+                            <select class="settings-select" id="madhhab">
+                                <option value="shafi">Syafi'i</option>
+                                <option value="hanafi">Hanafi</option>
+                                <option value="maliki">Maliki</option>
+                                <option value="hanbali">Hanbali</option>
+                            </select>
+                        </div>
+                        <div class="settings-group">
+                            <label class="settings-label">Notifikasi Sholat</label>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notification-toggle" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="notification-settings">
+                            <div class="notification-item">
+                                <span class="notification-label">Imsak</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="prayer-notification" data-prayer="imsak" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <span class="notification-label">Subuh</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="prayer-notification" data-prayer="subuh" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <span class="notification-label">Dzuhur</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="prayer-notification" data-prayer="dzuhur" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <span class="notification-label">Ashar</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="prayer-notification" data-prayer="ashar" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <span class="notification-label">Maghrib</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="prayer-notification" data-prayer="maghrib" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="notification-item">
+                                <span class="notification-label">Isya</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" class="prayer-notification" data-prayer="isya" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-group">
+                            <label class="settings-label">Penyesuaian Waktu (menit)</label>
+                            <input type="number" class="settings-input" id="adjustment" value="0" min="-30" max="30">
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Waktu Sholat Hari Ini</h2>
+                            <i class="fas fa-pray"></i>
+                        </div>
+                        <div class="prayer-times">
+                            <div class="prayer-time" data-prayer="imsak">
+                                <div class="prayer-name">Imsak</div>
+                                <div class="prayer-hour">04:24</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="subuh">
+                                <div class="prayer-name">Subuh</div>
+                                <div class="prayer-hour">04:34</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="terbit">
+                                <div class="prayer-name">Terbit</div>
+                                <div class="prayer-hour">05:48</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="dhuha">
+                                <div class="prayer-name">Dhuha</div>
+                                <div class="prayer-hour">06:15</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="dzuhur">
+                                <div class="prayer-name">Dzuhur</div>
+                                <div class="prayer-hour">11:55</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="ashar">
+                                <div class="prayer-name">Ashar</div>
+                                <div class="prayer-hour">15:15</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="maghrib">
+                                <div class="prayer-name">Maghrib</div>
+                                <div class="prayer-hour">18:02</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="isya">
+                                <div class="prayer-name">Isya</div>
+                                <div class="prayer-hour">19:12</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Waktu Sholat Besok</h2>
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="prayer-times">
+                            <div class="prayer-time" data-prayer="imsak">
+                                <div class="prayer-name">Imsak</div>
+                                <div class="prayer-hour">04:24</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="subuh">
+                                <div class="prayer-name">Subuh</div>
+                                <div class="prayer-hour">04:34</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="terbit">
+                                <div class="prayer-name">Terbit</div>
+                                <div class="prayer-hour">05:48</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="dhuha">
+                                <div class="prayer-name">Dhuha</div>
+                                <div class="prayer-hour">06:15</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="dzuhur">
+                                <div class="prayer-name">Dzuhur</div>
+                                <div class="prayer-hour">11:55</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="ashar">
+                                <div class="prayer-name">Ashar</div>
+                                <div class="prayer-hour">15:15</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="maghrib">
+                                <div class="prayer-name">Maghrib</div>
+                                <div class="prayer-hour">18:02</div>
+                            </div>
+                            <div class="prayer-time" data-prayer="isya">
+                                <div class="prayer-name">Isya</div>
+                                <div class="prayer-hour">19:12</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Al-Qur'an Tab -->
+            <div id="quran" class="tab-content">
+                <div class="quran-container">
+                    <div class="surah-list">
+                        <div class="card-header">
+                            <h2 class="card-title">Daftar Surah (114)</h2>
+                        </div>
+                        <input type="text" class="surah-search" id="surah-search" placeholder="Cari surah...">
+                        <div id="surah-list-container">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Memuat daftar surah...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quran-reader">
+                        <div class="card-header">
+                            <h2 class="quran-title" id="surah-title">Al-Fatihah</h2>
+                            <div class="quran-controls">
+                                <button class="control-btn" id="play-btn" aria-label="Putar bacaan">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                <button class="control-btn" id="translation-toggle" aria-label="Toggle terjemahan">
+                                    <i class="fas fa-language"></i>
+                                </button>
+                                <button class="control-btn" id="tafsir-toggle" aria-label="Toggle tafsir">
+                                    <i class="fas fa-book-open"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="ayah-counter" id="ayah-counter">
+                            Menampilkan 0 dari 0 ayat
+                        </div>
+                        <div id="ayah-container">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                                <p>Memuat ayat-ayat...</p>
+                            </div>
+                        </div>
+                        <div class="ayah-navigation">
+                            <button class="ayah-nav-btn" id="prev-ayah-btn" disabled>
+                                <i class="fas fa-chevron-up"></i> Ayat Sebelumnya
+                            </button>
+                            <button class="ayah-nav-btn" id="next-ayah-btn">
+                                Ayat Selanjutnya <i class="fas fa-chevron-down"></i>
+                            </button>
+                        </div>
+                        <div class="load-more-container">
+                            <button class="load-more-btn" id="load-more-btn">
+                                <i class="fas fa-plus"></i> Muat Lebih Banyak Ayat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fitur Lainnya Tab -->
+            <div id="features" class="tab-content">
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Kalender Hijriah 2026</h3>
+                        <div class="feature-content">
+                            <p>Tahun Hijriah: <strong>1447-1448 H</strong></p>
+                            <p>Hari Ini: <strong>Jumadil Akhir 20, 1447 H</strong></p>
+                        </div>
+                        <div class="calendar-container" id="hijri-calendar">
+                            <!-- Calendar will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-compass"></i>
+                        </div>
+                        <h3 class="feature-title">Arah Kiblat</h3>
+                        <div class="feature-content">
+                            <p>Arah kiblat dari lokasi Anda:</p>
+                        </div>
+                        <div class="qibla-container">
+                            <div class="qibla-circle">
+                                <div class="qibla-needle"></div>
+                                <div class="qibla-center"></div>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem;">Arah: <strong>Barat Laut (295°)</strong></p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h3 class="feature-title">Event Islam 2026</h3>
+                        <div class="feature-content">
+                            <ul class="event-list">
+                                <li class="event-item">
+                                    <span>Awal Ramadan 2026</span>
+                                    <span class="event-date">25 Feb 2026</span>
+                                </li>
+                                <li class="event-item">
+                                    <span>Lailatul Qadar</span>
+                                    <span class="event-date">24 Mar 2026</span>
+                                </li>
+                                <li class="event-item">
+                                    <span>Idul Fitri 1447 H</span>
+                                    <span class="event-date">26 Mar 2026</span>
+                                </li>
+                                <li class="event-item">
+                                    <span>Awal Dzulhijjah</span>
+                                    <span class="event-date">31 Mei 2026</span>
+                                </li>
+                                <li class="event-item">
+                                    <span>Wafat Arafah</span>
+                                    <span class="event-date">8 Jun 2026</span>
+                                </li>
+                                <li class="event-item">
+                                    <span>Idul Adha 1447 H</span>
+                                    <span class="event-date">9 Jun 2026</span>
+                                </li>
+                                <li class="event-item">
+                                    <span>Tahun Baru Islam 1448 H</span>
+                                    <span class="event-date">26 Jul 2026</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mosque"></i>
+                        </div>
+                        <h3 class="feature-title">Masjid Terdekat</h3>
+                        <div class="feature-content">
+                            <p>Temukan masjid dekat lokasi Anda:</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="location-btn" id="mosque-finder" style="width: 100%;">Cari Masjid Terdekat</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-donate"></i>
+                        </div>
+                        <h3 class="feature-title">Kalkulator Zakat 2026</h3>
+                        <div class="feature-content">
+                            <p>Nisab Zakat 2026: <strong>Rp 95.000.000</strong></p>
+                            <p>Hitung kewajiban zakat Anda:</p>
+                            <div style="margin-top: 1rem;">
+                                <input type="number" class="settings-input" placeholder="Total Harta (IDR)" style="margin-bottom: 10px;">
+                                <button class="location-btn" id="zakat-calculator" style="width: 100%;">Hitung Zakat</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3 class="feature-title">Koleksi Doa</h3>
+                        <div class="feature-content">
+                            <p>Akses koleksi doa harian:</p>
+                            <div style="margin-top: 1rem;">
+                                <button class="location-btn" id="doa-collection" style="width: 100%;">Lihat Doa-Doa</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Location Permission Modal -->
+        <div class="location-modal" id="location-modal">
+            <div class="modal-content">
+                <div class="modal-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h2 class="modal-title">Izin Lokasi Diperlukan</h2>
+                <p class="modal-text">Untuk menggunakan fitur ini, kami memerlukan izin untuk mengakses lokasi Anda. Lokasi Anda digunakan untuk menghitung waktu sholat yang akurat dan menemukan masjid terdekat.</p>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-secondary" id="location-deny">Tolak</button>
+                    <button class="modal-btn modal-btn-primary" id="location-allow">Izinkan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Permission Modal -->
+        <div class="notification-modal" id="notification-modal">
+            <div class="modal-content">
+                <div class="modal-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h2 class="modal-title">Izin Notifikasi Diperlukan</h2>
+                <p class="modal-text">Untuk memberikan pengingat waktu sholat, kami memerlukan izin untuk mengirim notifikasi. Anda akan mendapatkan notifikasi 10 menit sebelum waktu sholat tiba.</p>
+                <div class="modal-buttons">
+                    <button class="modal-btn modal-btn-secondary" id="notification-deny">Tolak</button>
+                    <button class="modal-btn modal-btn-primary" id="notification-allow">Izinkan</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>Tentang Pusat Islam 2026</h3>
+                        <p>Platform digital komprehensif untuk umat Muslim di seluruh dunia, menyediakan waktu sholat akurat, sumber daya Al-Qur'an lengkap, dan alat Islam untuk meningkatkan perjalanan spiritual Anda di tahun 2026.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Tautan Cepat</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Waktu Sholat 2026</a></li>
+                            <li><a href="#">Al-Qur'an Lengkap</a></li>
+                            <li><a href="#">Kalender Hijriah</a></li>
+                            <li><a href="#">Event Islam 2026</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Sumber Daya</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Belajar Islam</a></li>
+                            <li><a href="#">Tafsir Qur'an</a></li>
+                            <li><a href="#">Koleksi Hadist</a></li>
+                            <li><a href="#">Ulama Islam</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Hubungi Kami</h3>
+                        <ul class="footer-links">
+                            <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                            <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                            <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                            <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2026 Pusat Islam. Semua hak dilindungi undang-undang.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div class="toast" id="notification-toast">
+        <span class="toast-close" id="toast-close">&times;</span>
+        <p id="toast-message">Notifikasi</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
